@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Electron 44.7.1 → 44.9.1 (Dependabot PR #2). The next release will ship it; v1.0.0 apps are unchanged.
+- CI and releases: the release build no longer restores a dependency cache saved by an earlier run (`npm ci` installs from `package-lock.json`), and every job has a 10-minute time limit (`timeout-minutes`) instead of GitHub's 6-hour default. The game is unchanged.
 
 ## 1.0.0 — 2026-10-28
 - First version: an original top-down RC truck racer with 4 tracks, 3 AI rivals, 3 modes (Ridgeline Cup, Single Race, Time Trial) and 3 difficulty levels.
