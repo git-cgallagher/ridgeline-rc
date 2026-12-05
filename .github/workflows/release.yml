@@ -12,6 +12,7 @@ permissions:
 jobs:
   release:
     runs-on: macos-15
+    timeout-minutes: 10  # the v1.0.0 release took 68 s; the same build in CI has taken up to 100 s
     permissions:
       contents: write  # create the release and upload the builds
     steps:
@@ -19,7 +20,9 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-          cache: npm
+          # No dependency cache in a release: npm ci installs from package-lock.json, so nothing
+          # saved by another run goes into the published files.
+          package-manager-cache: false
       - name: Check tag matches package.json
         run: |
           set -euo pipefail
